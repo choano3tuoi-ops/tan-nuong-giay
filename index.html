@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <title>Tân Nương Giấy — Đêm Làng Cầu Đôi</title>
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="full-screen" content="yes"/>
+    <meta name="theme-color" content="#03050b"/>
+    <meta name="description" content="Tân Nương Giấy — Đêm Làng Cầu Đôi: game giải đố kinh dị dân gian Việt Nam 5 chương."/>
+    <meta property="og:title" content="Tân Nương Giấy — Đêm Làng Cầu Đôi"/>
+    <meta property="og:description" content="Đêm rằm tháng Bảy, làng Cầu Đôi đóng chặt cổng. Ba ngày trước, em gái Mai biến mất trong một đám cưới không ai dám nhắc tên."/>
+    <meta property="og:type" content="website"/>
+    <link rel="stylesheet" type="text/css" href="./style.css"/>
+    <link rel="icon" href="favicon.ico"/>
+  </head>
+  <body>
+    <div id="GameDiv" cc_exact_fit_screen="false">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" tabindex="99"></canvas>
+      </div>
+    </div>
+    <div id="loading">Đang mở cổng làng…</div>
+
+    <script src="src/polyfills.bundle.js" charset="utf-8"></script>
+    <script src="src/system.bundle.js" charset="utf-8"></script>
+    <script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"></script>
+    <script>
+      System.import('./index.js').then(function () {
+        var l = document.getElementById('loading');
+        if (l) l.style.display = 'none';
+      }).catch(function (err) {
+        console.error(err);
+        var l = document.getElementById('loading');
+        if (l) l.textContent = 'Không tải được game. Thử tải lại trang.';
+      });
+    </script>
+  </body>
+</html>
